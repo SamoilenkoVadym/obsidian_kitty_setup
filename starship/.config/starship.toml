@@ -1,0 +1,363 @@
+# ╔══════════════════════════════════════════════════════════╗
+# ║          Starship Prompt - Красивая конфигурация         ║
+# ║              https://starship.rs/config/                 ║
+# ╚══════════════════════════════════════════════════════════╝
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Добавлять пустую строку перед промптом
+add_newline = true
+
+# ============================================================
+# Формат промпта (двухстрочный, как у вас было)
+# ============================================================
+format = """
+[┌─](bold blue)\
+$os\
+$username\
+[@](bold blue)\
+$hostname\
+[ in ](bold blue)\
+$directory\
+$git_branch\
+$git_status\
+$git_metrics\
+$python\
+$nodejs\
+$rust\
+$golang\
+$docker_context\
+$cmd_duration
+$line_break\
+[└─](bold blue)$character"""
+
+# Правая сторона (время и батарея)
+right_format = """$time $battery"""
+
+# ============================================================
+# Основные элементы
+# ============================================================
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"
+
+[os]
+disabled = false
+format = "[$symbol](bold white) "
+
+[os.symbols]
+Macos = ""
+Linux = ""
+Windows = "󰍲"
+Kali = ""
+
+[username]
+show_always = true
+format = "[$user]($style)"
+style_user = "bold cyan"
+style_root = "bold red"
+
+[hostname]
+ssh_only = false
+format = "[$hostname]($style)"
+style = "bold cyan"
+
+[directory]
+truncation_length = 3
+truncate_to_repo = true
+format = "[$path]($style)[$read_only]($read_only_style) "
+style = "bold yellow"
+read_only = " 󰌾"
+home_symbol = "~"
+
+# Красивые иконки для папок (иконка + название)
+[directory.substitutions]
+"Documents" = "󰈙 Documents"
+"Downloads" = " Downloads"
+"Music" = " Music"
+"Pictures" = " Pictures"
+"Projects" = " Projects"
+"Desktop" = "󰚝 Desktop"
+"Videos" = " Videos"
+".config" = " .config"
+
+# ============================================================
+# Git - детальная информация
+# ============================================================
+
+[git_branch]
+symbol = " "
+format = "on [$symbol$branch(:$remote_branch)]($style) "
+style = "bold purple"
+
+[git_status]
+format = '([\[$all_status$ahead_behind\]]($style) )'
+style = "bold red"
+conflicted = "⚔️ "
+ahead = "⇡${count} "
+behind = "⇣${count} "
+diverged = "⇕⇡${ahead_count}⇣${behind_count} "
+untracked = "🤷 "
+stashed = "📦 "
+modified = "📝 "
+staged = "✓${count} "
+renamed = "»${count} "
+deleted = "🗑️ ${count} "
+
+[git_metrics]
+disabled = false
+added_style = "bold green"
+deleted_style = "bold red"
+format = "[+$added]($added_style)/[-$deleted]($deleted_style) "
+
+[git_commit]
+commit_hash_length = 7
+tag_symbol = "🏷 "
+
+[git_state]
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+style = "bright-black"
+
+# ============================================================
+# Языки программирования (показываются только в проектах)
+# ============================================================
+
+[python]
+symbol = " "
+format = 'via [${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
+style = "yellow bold"
+pyenv_version_name = true
+
+[nodejs]
+symbol = " "
+format = "via [$symbol($version )]($style)"
+style = "bold green"
+detect_files = ["package.json", ".node-version", ".nvmrc"]
+
+[rust]
+symbol = "󱘗 "
+format = "via [$symbol($version )]($style)"
+style = "bold red"
+
+[golang]
+symbol = " "
+format = "via [$symbol($version )]($style)"
+style = "bold cyan"
+
+[java]
+symbol = " "
+format = "via [$symbol($version )]($style)"
+style = "red dimmed"
+
+[ruby]
+symbol = " "
+format = "via [$symbol($version )]($style)"
+style = "bold red"
+
+[php]
+symbol = " "
+format = "via [$symbol($version )]($style)"
+style = "147 bold"
+
+[lua]
+symbol = " "
+format = "via [$symbol($version )]($style)"
+
+# ============================================================
+# Инструменты разработки
+# ============================================================
+
+[docker_context]
+symbol = " "
+format = "via [$symbol$context]($style) "
+style = "blue bold"
+only_with_files = true
+
+[package]
+symbol = "󰏗 "
+format = "is [$symbol$version]($style) "
+style = "208 bold"
+
+[aws]
+symbol = " "
+format = 'on [$symbol($profile )(\($region\) )]($style)'
+style = "bold yellow"
+
+[gcloud]
+symbol = " "
+format = 'on [$symbol$account(@$domain)(\($region\))]($style) '
+style = "bold blue"
+
+[kubernetes]
+symbol = "☸ "
+format = 'on [$symbol$context( \($namespace\))]($style) '
+disabled = false
+style = "cyan bold"
+
+# ============================================================
+# Производительность и система
+# ============================================================
+
+[cmd_duration]
+min_time = 1000
+format = "took [$duration]($style) "
+style = "bold yellow"
+show_milliseconds = false
+
+[time]
+disabled = false
+format = '[$time]($style) '
+time_format = "%H:%M"
+style = "bold white"
+
+[battery]
+full_symbol = "🔋 "
+charging_symbol = "⚡ "
+discharging_symbol = "💀 "
+
+[[battery.display]]
+threshold = 15
+style = "bold red"
+
+[[battery.display]]
+threshold = 30
+style = "bold yellow"
+
+[[battery.display]]
+threshold = 100
+style = "bold green"
+
+[memory_usage]
+disabled = false
+threshold = 75
+symbol = "󰍛 "
+format = "via $symbol[$ram]($style) "
+style = "bold dimmed white"
+
+[jobs]
+symbol = "✦ "
+number_threshold = 1
+symbol_threshold = 1
+format = "[$symbol$number]($style) "
+style = "bold blue"
+
+# ============================================================
+# Дополнительные языки и инструменты
+# ============================================================
+
+[bun]
+symbol = " "
+
+[c]
+symbol = " "
+format = "via [$symbol($version(-$name) )]($style)"
+
+[cpp]
+symbol = " "
+format = "via [$symbol($version(-$name) )]($style)"
+
+[cmake]
+symbol = " "
+format = "via [$symbol($version )]($style)"
+
+[conda]
+symbol = " "
+format = "via [$symbol$environment]($style) "
+
+[crystal]
+symbol = " "
+
+[dart]
+symbol = " "
+format = "via [$symbol($version )]($style)"
+
+[deno]
+symbol = " "
+format = "via [$symbol($version )]($style)"
+
+[elixir]
+symbol = " "
+format = 'via [$symbol($version \(OTP $otp_version\) )]($style)'
+
+[elm]
+symbol = " "
+format = "via [$symbol($version )]($style)"
+
+[erlang]
+symbol = " "
+
+[fennel]
+symbol = " "
+
+[fossil_branch]
+symbol = " "
+
+[fortran]
+symbol = " "
+
+[gradle]
+symbol = " "
+
+[guix_shell]
+symbol = " "
+
+[haskell]
+symbol = " "
+
+[haxe]
+symbol = " "
+
+[hg_branch]
+symbol = " "
+
+[julia]
+symbol = " "
+
+[kotlin]
+symbol = " "
+
+[nim]
+symbol = "󰆥 "
+
+[nix_shell]
+symbol = " "
+format = 'via [$symbol$state( \($name\))]($style) '
+
+[ocaml]
+symbol = " "
+
+[perl]
+symbol = " "
+
+[pijul_channel]
+symbol = " "
+
+[pixi]
+symbol = "󰏗 "
+
+[rlang]
+symbol = "󰟔 "
+
+[scala]
+symbol = " "
+
+[swift]
+symbol = " "
+
+[terraform]
+symbol = "💠 "
+format = "via [$symbol$workspace]($style) "
+
+[zig]
+symbol = " "
+
+[buf]
+symbol = " "
+
+[meson]
+symbol = "󰔷 "
+
+[spack]
+symbol = "🅢 "

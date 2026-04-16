@@ -1,0 +1,45 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "type": "builtin",
+    "source": "macos",
+    "color": {
+      "1": "red",
+      "2": "yellow",
+      "3": "green",
+      "4": "blue",
+      "5": "magenta",
+      "6": "cyan"
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "36",
+      "title": "33"
+    }
+  },
+  "modules": [
+    "title",
+    "separator",
+    { "type": "os",           "key": "  OS",      "keyColor": "36" },
+    { "type": "host",         "key": "  Host",    "keyColor": "36" },
+    { "type": "kernel",       "key": "  Kernel",  "keyColor": "36" },
+    { "type": "uptime",       "key": "  Uptime",  "keyColor": "36" },
+    { "type": "packages",     "key": "  Pkgs",    "keyColor": "36" },
+    { "type": "shell",        "key": "  Shell",   "keyColor": "36" },
+    { "type": "display",      "key": "  Res",     "keyColor": "36" },
+    { "type": "terminal",     "key": "  Term",    "keyColor": "36" },
+    { "type": "terminalfont", "key": "  Font",    "keyColor": "36" },
+    { "type": "cpu",          "key": "  CPU",     "keyColor": "36" },
+    { "type": "gpu",          "key": "  GPU",     "keyColor": "36" },
+    { "type": "memory",       "key": "  RAM",     "keyColor": "36" },
+    { "type": "disk",         "key": "  Disk",    "keyColor": "36" },
+    "separator",
+    {
+      "type": "colors",
+      "symbol": "circle",
+      "paddingLeft": 2
+    }
+  ]
+}

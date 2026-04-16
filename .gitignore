@@ -1,0 +1,43 @@
+# ── Rendered template outputs (contain secrets / machine-specific paths) ──
+claude/.claude/settings.json
+git/.gitconfig
+
+# ── Claude Code runtime state ──────────────────────────────────────────────
+claude/.claude/settings.local.json
+claude/.claude/config.json
+claude/.claude/history.jsonl
+claude/.claude/session-env/
+claude/.claude/sessions/
+claude/.claude/cache/
+claude/.claude/debug/
+claude/.claude/file-history/
+claude/.claude/paste-cache/
+claude/.claude/plans/
+claude/.claude/shell-snapshots/
+claude/.claude/tasks/
+claude/.claude/telemetry/
+claude/.claude/todos/
+claude/.claude/stats-cache.json
+claude/.claude/policy-limits.json
+claude/.claude/backups/
+
+# ── Memory-compiler runtime state ─────────────────────────────────────────
+claude/.claude/memory-compiler/daily/
+claude/.claude/memory-compiler/reports/
+claude/.claude/memory-compiler/knowledge
+claude/.claude/memory-compiler/scripts/state.json
+claude/.claude/memory-compiler/scripts/last-flush.json
+claude/.claude/memory-compiler/scripts/flush.log
+claude/.claude/memory-compiler/scripts/compile.log
+claude/.claude/memory-compiler/.venv/
+claude/.claude/memory-compiler/.git/
+
+# ── Memory-compiler additional runtime files ─────────────────────────────
+claude/.claude/memory-compiler/scripts/*.log
+claude/.claude/memory-compiler/scripts/last-raw-compile.json
+claude/.claude/memory-compiler/.claude/
+
+# ── Misc ───────────────────────────────────────────────────────────────────
+.DS_Store
+*.pyc
+__pycache__/
